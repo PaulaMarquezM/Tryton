@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<tryton>
+    <data>
+        <!-- Tree view -->
+        <record model="ir.ui.view" id="alert_config_view_tree">
+            <field name="model">contract_alerts.alert_config</field>
+            <field name="type">tree</field>
+            <field name="name">alert_config_tree</field>
+            <field name="arch" type="xml">
+                <tree string="Configuracion de Alertas">
+                    <field name="color"/>
+                    <field name="active"/>
+                    <field name="frequency"/>
+                    <field name="email_enabled"/>
+                    <field name="internal_enabled"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Form view -->
+        <record model="ir.ui.view" id="alert_config_view_form">
+            <field name="model">contract_alerts.alert_config</field>
+            <field name="type">form</field>
+            <field name="name">alert_config_form</field>
+            <field name="arch" type="xml">
+                <form string="Configuracion de Alerta">
+                    <group string="Semaforo">
+                        <field name="color"/>
+                        <field name="active"/>
+                        <field name="frequency"/>
+                    </group>
+                    <group string="Canales de Notificacion">
+                        <field name="email_enabled"/>
+                        <field name="internal_enabled"/>
+                        <field name="recipients"/>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <!-- Action window -->
+        <record model="ir.action.act_window" id="act_alert_config">
+            <field name="name">Configuracion de Alertas</field>
+            <field name="res_model">contract_alerts.alert_config</field>
+        </record>
+        <record model="ir.action.act_window.view" id="act_alert_config_view_tree">
+            <field name="sequence" eval="10"/>
+            <field name="view" ref="alert_config_view_tree"/>
+            <field name="act_window" ref="act_alert_config"/>
+        </record>
+        <record model="ir.action.act_window.view" id="act_alert_config_view_form">
+            <field name="sequence" eval="20"/>
+            <field name="view" ref="alert_config_view_form"/>
+            <field name="act_window" ref="act_alert_config"/>
+        </record>
+
+        <!-- Menu entry -->
+        <menuitem name="Configuracion" id="menu_alert_config"
+            parent="menu_contract_alerts_main"
+            action="act_alert_config"
+            sequence="20"/>
+    </data>
+</tryton>
