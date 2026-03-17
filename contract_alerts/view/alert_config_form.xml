@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<form>
+
+    <group name="umbrales" string="Umbrales (dias restantes)">
+        <field name="verde_min_dias"/>
+        <field name="ambar_min_dias"/>
+        <field name="rojo_min_dias"/>
+    </group>
+
+    <group name="canales" string="Canales de Notificacion">
+        <field name="email_activo"/>
+        <field name="notificacion_interna_activa"/>
+    </group>
+
+    <group name="destinatarios" string="Destinatarios">
+        <field name="cargos_destinatarios"/>
+    </group>
+
+</form>

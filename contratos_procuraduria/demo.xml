@@ -1,0 +1,88 @@
+<?xml version="1.0"?>
+<tryton>
+    <data noupdate="1">
+
+        <record model="contratos_procuraduria.contrato" id="contrato_demo_1">
+            <field name="number">PROC-2026-001</field>
+            <field name="name">Suministro de Equipos de Cómputo</field>
+            <field name="party_name">Tecnologías S.A.</field>
+            <field name="type_contract">bienes</field>
+            <field name="valor_total" eval="Decimal('85000.00')"/>
+            <field name="certificado">CERT-2026-001</field>
+            <field name="email_notificacion">responsable@procuraduria.gob</field>
+            <field name="state">draft</field>
+        </record>
+
+        <record model="contratos_procuraduria.contrato" id="contrato_demo_2">
+            <field name="number">PROC-2026-002</field>
+            <field name="name">Consultoría en Gestión Documental</field>
+            <field name="party_name">Consultores Asociados Ltda.</field>
+            <field name="type_contract">consultoria</field>
+            <field name="valor_total" eval="Decimal('32000.00')"/>
+            <field name="certificado">CERT-2026-002</field>
+            <field name="email_notificacion">jefe.contratos@procuraduria.gob</field>
+            <field name="state">draft</field>
+        </record>
+
+        <record model="contratos_procuraduria.contrato" id="contrato_demo_3">
+            <field name="number">PROC-2026-003</field>
+            <field name="name">Servicio de Mantenimiento de Instalaciones</field>
+            <field name="party_name">Mantenimientos Integrales S.R.L.</field>
+            <field name="type_contract">servicios</field>
+            <field name="valor_total" eval="Decimal('15500.00')"/>
+            <field name="certificado">CERT-2026-003</field>
+            <field name="email_notificacion">director@procuraduria.gob</field>
+            <field name="state">draft</field>
+        </record>
+
+        <record model="contratos_procuraduria.contrato" id="contrato_demo_4">
+            <field name="number">PROC-2026-004</field>
+            <field name="name">Construcción y Adecuación de Oficinas</field>
+            <field name="party_name">Constructora del Norte S.A.</field>
+            <field name="type_contract">obras</field>
+            <field name="valor_total" eval="Decimal('210000.00')"/>
+            <field name="certificado">CERT-2026-004</field>
+            <field name="email_notificacion">fiscalizador@procuraduria.gob</field>
+            <field name="state">draft</field>
+        </record>
+
+        <record model="contratos_procuraduria.contrato" id="contrato_demo_5">
+            <field name="number">PROC-2026-005</field>
+            <field name="name">Adquisición de Mobiliario de Oficina</field>
+            <field name="party_name">Muebles y Diseño Cía. Ltda.</field>
+            <field name="type_contract">bienes</field>
+            <field name="valor_total" eval="Decimal('28000.00')"/>
+            <field name="certificado">CERT-2026-005</field>
+            <field name="email_notificacion">admin@procuraduria.gob</field>
+            <field name="state">draft</field>
+        </record>
+
+        <!-- Ya en seguimiento para demo del flujo -->
+        <record model="contratos_procuraduria.contrato" id="contrato_demo_seg_1">
+            <field name="number">PROC-2026-006</field>
+            <field name="name">Servicio de Limpieza Institucional</field>
+            <field name="party_name">CleanPro S.A.</field>
+            <field name="type_contract">servicios</field>
+            <field name="start_date" eval="datetime.date(2026, 2, 1)"/>
+            <field name="dias_maximos" eval="52"/>
+            <field name="valor_total" eval="Decimal('12000.00')"/>
+            <field name="certificado">CERT-2026-006</field>
+            <field name="email_notificacion">responsable@procuraduria.gob</field>
+            <field name="state">seguimiento</field>
+        </record>
+
+        <record model="contratos_procuraduria.contrato" id="contrato_demo_seg_2">
+            <field name="number">PROC-2026-007</field>
+            <field name="name">Adquisición de Vehículos Institucionales</field>
+            <field name="party_name">AutoMundo Cía. Ltda.</field>
+            <field name="type_contract">bienes</field>
+            <field name="start_date" eval="datetime.date(2026, 2, 1)"/>
+            <field name="dias_maximos" eval="47"/>
+            <field name="valor_total" eval="Decimal('95000.00')"/>
+            <field name="certificado">CERT-2026-007</field>
+            <field name="email_notificacion">director@procuraduria.gob</field>
+            <field name="state">seguimiento</field>
+        </record>
+
+    </data>
+</tryton>

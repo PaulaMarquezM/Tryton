@@ -1,0 +1,70 @@
+<?xml version="1.0"?>
+<tryton>
+    <data>
+
+        <!-- ============================================================ -->
+        <!-- ACCIONES                                                       -->
+        <!-- ============================================================ -->
+
+        <!-- Acción: todos los contratos -->
+        <record model="ir.action.act_window" id="act_contratos">
+            <field name="name">Contratos</field>
+            <field name="res_model">contratos_procuraduria.contrato</field>
+        </record>
+        <record model="ir.action.act_window.view" id="act_contratos_view_list">
+            <field name="sequence" eval="10"/>
+            <field name="view" ref="view_contrato_list"/>
+            <field name="act_window" ref="act_contratos"/>
+        </record>
+        <record model="ir.action.act_window.view" id="act_contratos_view_form">
+            <field name="sequence" eval="20"/>
+            <field name="view" ref="view_contrato_form"/>
+            <field name="act_window" ref="act_contratos"/>
+        </record>
+
+        <!-- Acción: contratos en seguimiento (filtrado por estado) -->
+        <record model="ir.action.act_window" id="act_seguimiento">
+            <field name="name">Seguimiento</field>
+            <field name="res_model">contratos_procuraduria.contrato</field>
+            <field name="domain">[["state", "=", "seguimiento"]]</field>
+        </record>
+        <record model="ir.action.act_window.view" id="act_seguimiento_view_list">
+            <field name="sequence" eval="10"/>
+            <field name="view" ref="view_seguimiento_list"/>
+            <field name="act_window" ref="act_seguimiento"/>
+        </record>
+        <record model="ir.action.act_window.view" id="act_seguimiento_view_form">
+            <field name="sequence" eval="20"/>
+            <field name="view" ref="view_seguimiento_form"/>
+            <field name="act_window" ref="act_seguimiento"/>
+        </record>
+
+        <!-- ============================================================ -->
+        <!-- MENÚS                                                          -->
+        <!-- ============================================================ -->
+
+        <!-- Menú raíz: Contratos Procuraduría -->
+        <record model="ir.ui.menu" id="menu_contratos_procuraduria">
+            <field name="name">Contratos Procuraduría</field>
+            <field name="sequence" eval="50"/>
+        </record>
+
+        <!-- Sub-menú: Contratos -->
+        <record model="ir.ui.menu" id="menu_contratos">
+            <field name="name">Contratos</field>
+            <field name="parent" ref="menu_contratos_procuraduria"/>
+            <field name="sequence" eval="10"/>
+            <field name="action" ref="act_contratos"/>
+        </record>
+
+        <!-- Sub-menú: Seguimiento (enlace directo) -->
+        <record model="ir.ui.menu" id="menu_seguimiento">
+            <field name="name">Seguimiento</field>
+            <field name="parent" ref="menu_contratos_procuraduria"/>
+            <field name="sequence" eval="20"/>
+            <field name="action" ref="act_seguimiento"/>
+        </record>
+
+
+    </data>
+</tryton>

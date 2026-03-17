@@ -1,0 +1,166 @@
+<?xml version="1.0"?>
+<tryton>
+    <data>
+
+        <!-- ============================================================ -->
+        <!-- MÓDULO: CONTRATOS — Lista todos los contratos                 -->
+        <!-- ============================================================ -->
+
+        <!-- Vista lista: Contratos (todos) -->
+        <record model="ir.ui.view" id="view_contrato_list">
+            <field name="model">contratos_procuraduria.contrato</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+<![CDATA[
+<tree>
+    <field name="number"/>
+    <field name="name"/>
+    <field name="party_name"/>
+    <field name="type_contract"/>
+    <field name="valor_total"/>
+    <field name="state"/>
+</tree>
+]]>
+            </field>
+        </record>
+
+        <!-- Vista formulario: Contrato -->
+        <record model="ir.ui.view" id="view_contrato_form">
+            <field name="model">contratos_procuraduria.contrato</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+<![CDATA[
+<form>
+    <label name="number"/>
+    <field name="number" readonly="1"/>
+    <label name="state"/>
+    <field name="state" widget="selection" readonly="1"/>
+
+    <label name="name"/>
+    <field name="name" readonly="1" colspan="3"/>
+
+    <label name="party_name"/>
+    <field name="party_name" readonly="1"/>
+    <label name="type_contract"/>
+    <field name="type_contract" readonly="1"/>
+
+    <label name="valor_total"/>
+    <field name="valor_total" readonly="1"/>
+    <label name="certificado"/>
+    <field name="certificado" readonly="1"/>
+
+    <separator name="sep_fechas" string="Completar para iniciar seguimiento" colspan="4"/>
+    <label name="start_date"/>
+    <field name="start_date"/>
+    <label name="dias_maximos"/>
+    <field name="dias_maximos"/>
+
+    <label name="email_notificacion"/>
+    <field name="email_notificacion" colspan="3"/>
+
+    <group name="grp_acciones" colspan="4">
+        <button name="iniciar_seguimiento" string="Iniciar Seguimiento"
+                icon="tryton-go-next"
+                confirm="¿Iniciar seguimiento?"/>
+    </group>
+</form>
+]]>
+            </field>
+        </record>
+
+        <!-- ============================================================ -->
+        <!-- MÓDULO: SEGUIMIENTO — Contratos en estado seguimiento         -->
+        <!-- ============================================================ -->
+
+        <!-- Vista lista: Seguimiento -->
+        <record model="ir.ui.view" id="view_seguimiento_list">
+            <field name="model">contratos_procuraduria.contrato</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+<![CDATA[
+<tree>
+    <field name="number"/>
+    <field name="name"/>
+    <field name="party_name"/>
+    <field name="start_date"/>
+    <field name="dias_maximos"/>
+    <field name="dias_transcurridos"/>
+    <field name="dias_restantes"/>
+    <button name="reenviar_notificacion" string="Reenviar Notificación"
+            icon="tryton-send"
+            confirm="¿Reenviar notificación por email?"/>
+</tree>
+]]>
+            </field>
+        </record>
+
+        <!-- Vista formulario: Seguimiento -->
+        <record model="ir.ui.view" id="view_seguimiento_form">
+            <field name="model">contratos_procuraduria.contrato</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+<![CDATA[
+<form>
+    <label name="number"/>
+    <field name="number"/>
+    <label name="state"/>
+    <field name="state" widget="selection"/>
+
+    <label name="name"/>
+    <field name="name" colspan="3"/>
+
+    <label name="party_name"/>
+    <field name="party_name"/>
+    <label name="type_contract"/>
+    <field name="type_contract"/>
+
+    <separator name="sep_plazos" string="Plazos" colspan="4"/>
+    <label name="start_date"/>
+    <field name="start_date"/>
+    <label name="dias_maximos"/>
+    <field name="dias_maximos"/>
+
+    <separator name="sep_estado" string="Estado Actual" colspan="4"/>
+    <label name="dias_transcurridos"/>
+    <field name="dias_transcurridos"/>
+    <label name="dias_restantes"/>
+    <field name="dias_restantes"/>
+    <label name="semaforo"/>
+    <field name="semaforo"/>
+
+    <separator name="sep_email" string="Email de Notificación" colspan="4"/>
+    <label name="email_notificacion"/>
+    <field name="email_notificacion" colspan="3"/>
+
+    <group name="grp_acciones2" colspan="4">
+        <button name="reenviar_notificacion" string="Reenviar Notificación"
+                icon="tryton-send"
+                confirm="¿Reenviar notificación por email?"/>
+        <button name="completar" string="Completar Contrato"
+                icon="tryton-ok"
+                confirm="¿Marcar este contrato como completado?"/>
+    </group>
+</form>
+]]>
+            </field>
+        </record>
+
+        <!-- ============================================================ -->
+        <!-- WIZARD: Completar Contrato por Número                         -->
+        <!-- ============================================================ -->
+
+        <record model="ir.ui.view" id="view_completar_wizard_start">
+            <field name="model">contratos_procuraduria.wizard.completar.start</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+<![CDATA[
+<form>
+    <label name="numero_contrato"/>
+    <field name="numero_contrato"/>
+</form>
+]]>
+            </field>
+        </record>
+
+    </data>
+</tryton>

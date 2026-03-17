@@ -1,12 +1,21 @@
 from setuptools import setup, find_packages
 
 setup(
-    name='trytond_contract_alerts',
+    name='trytond_procuraduria',
     version='7.2.0',
-    description='Contract Alerts module for Tryton',
-    packages=['contract_alerts', 'contract_alerts.tests'],
+    description='Módulos de Procuraduría para Tryton',
+    packages=[
+        'contract_alerts',
+        'contract_alerts.tests',
+        'contratos_procuraduria',
+        'contratos_procuraduria.models',
+        'contratos_procuraduria.wizard',
+    ],
     package_data={
-        'contract_alerts': ['tryton.cfg', '*.xml', 'locale/*.po'],
+        'contract_alerts': ['tryton.cfg', '*.xml', 'view/*.xml', 'locale/*.po'],
+        'contratos_procuraduria': [
+            'tryton.cfg', '*.xml', 'view/*.xml', 'demo.xml',
+        ],
     },
     install_requires=[
         'trytond>=7.2,<7.3',
@@ -14,6 +23,7 @@ setup(
     entry_points={
         'trytond.modules': [
             'contract_alerts = contract_alerts',
+            'contratos_procuraduria = contratos_procuraduria',
         ],
     },
 )
